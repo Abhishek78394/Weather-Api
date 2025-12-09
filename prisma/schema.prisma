@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WeatherData {
+  id          String   @id @default(uuid())
+  city        String
+  temperature Float
+  description String?
+  humidity    Int?
+  pressure    Int?
+  windSpeed   Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([city])
+  @@index([createdAt])
+  @@map("weather_data")
+}
+
+model WeatherForecast {
+  id          String   @id @default(uuid())
+  city        String
+  date        DateTime
+  minTemp     Float
+  maxTemp     Float
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([city, date])
+  @@map("weather_forecast")
+}
+
